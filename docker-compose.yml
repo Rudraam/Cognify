@@ -1,0 +1,27 @@
+services:
+  app:
+    build: .
+    container_name: ai_todo_app
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgresql://postgres:password@db:5432/ai_todo_db
+      - JWT_SECRET_KEY=supersecretjwtkey
+
+  db:
+    image: postgres:15
+    container_name: ai_todo_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: ai_todo_db
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  db_data:
